@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Electronic shop items</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        h1 {
+            text-align: center;
+        }
+        .container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            justify-items: center;
+            margin-top: 20px;
+        }
+        .card {
+            width: 260px;
+            background: #e6f0f5;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .name {
+            font-size: 20px;
+            font-weight: bold;
+            color: #1d4ed8;
+            margin-bottom: 10px;
+        }
+        .desc {
+            margin-bottom: 10px;
+        }
+        .price {
+            color: green;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .btn {
+            background: green;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+        }
+        .btn:hover {
+            background: darkgreen;
+        }
+    </style>
+</head>
+<body>
+<h1>Electronic shop items</h1>
+<div class="container">
+    <div th:each="item : ${items}" class="card">
+        <div class="name" th:text="${item.name}"></div>
+        <div class="desc" th:text="${item.description}"></div>
+        <div class="price" th:text="${item.price + ' $'}"></div>
+        <a href="#" class="btn">DETAILS</a>
+    </div>
+</div>
+</body>
+</html>
